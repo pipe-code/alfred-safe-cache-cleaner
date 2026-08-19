@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>bundleid</key>
+	<string>com.tripp.safecachecleaner</string>
+	<key>category</key>
+	<string>Tools</string>
+	<key>connections</key>
+	<dict>
+		<key>56702C7D-F184-4546-9C0E-FAF3DA1E922C</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>3570B849-695C-4EE2-8139-0D69161F8024</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>3570B849-695C-4EE2-8139-0D69161F8024</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>85893646-F2F6-4525-80A2-613466EEB923</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+	</dict>
+	<key>createdby</key>
+	<string>Felipe Amaya</string>
+	<key>description</key>
+	<string>Mide y limpia unicamente caches que las herramientas reconstruyen solas. Enter limpia, Alt hace simulacro.</string>
+	<key>disabled</key>
+	<false/>
+	<key>name</key>
+	<string>Safe Cache Cleaner</string>
+	<key>objects</key>
+	<array>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>alfredfiltersresults</key>
+				<true/>
+				<key>alfredfiltersresultsmatchmode</key>
+				<integer>0</integer>
+				<key>argumenttreatemptyqueryasnil</key>
+				<true/>
+				<key>argumenttrimmode</key>
+				<integer>0</integer>
+				<key>argumenttype</key>
+				<integer>1</integer>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>keyword</key>
+				<string>cache</string>
+				<key>queuedelaycustom</key>
+				<integer>3</integer>
+				<key>queuedelayimmediatelyinitially</key>
+				<true/>
+				<key>queuedelaymode</key>
+				<integer>0</integer>
+				<key>queuemode</key>
+				<integer>1</integer>
+				<key>runningsubtext</key>
+				<string>Midiendo caches…</string>
+				<key>script</key>
+				<string>/usr/bin/python3 scan.py</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>subtext</key>
+				<string>Limpia solo caches regenerables</string>
+				<key>title</key>
+				<string>Safe Cache Cleaner</string>
+				<key>type</key>
+				<integer>0</integer>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>uid</key>
+			<string>56702C7D-F184-4546-9C0E-FAF3DA1E922C</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>concurrently</key>
+				<false/>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>script</key>
+				<string>/usr/bin/python3 clean.py "$1"</string>
+				<key>scriptargtype</key>
+				<integer>0</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>type</key>
+				<integer>0</integer>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.action.script</string>
+			<key>uid</key>
+			<string>3570B849-695C-4EE2-8139-0D69161F8024</string>
+			<key>version</key>
+			<integer>2</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>lastpathcomponent</key>
+				<false/>
+				<key>onlyshowifquerypopulated</key>
+				<true/>
+				<key>removeextension</key>
+				<false/>
+				<key>text</key>
+				<string>{query}</string>
+				<key>title</key>
+				<string>Safe Cache Cleaner</string>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.output.notification</string>
+			<key>uid</key>
+			<string>85893646-F2F6-4525-80A2-613466EEB923</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+	</array>
+	<key>readme</key>
+	<string>Safe Cache Cleaner
+==================
+
+Palabra clave: cache
+
+Mide en vivo cada cache y te deja limpiar uno o todos.
+  Enter      limpia el objetivo seleccionado
+  Alt+Enter  simulacro: reporta que borraria, sin tocar nada
+
+Solo incluye caches que la herramienta reconstruye automaticamente.
+Para anadir o quitar objetivos, edita targets.py — es la fuente
+unica de verdad y ambos scripts la leen.
+
+Deliberadamente FUERA de la lista, por si te preguntas:
+  ~/Library/Caches en bloque   estado de apps abiertas
+  iOS DeviceSupport            re-generarlo tarda muchisimo
+  ~/.gradle/caches             re-descarga todas las dependencias
+  Simuladores activos          tienen datos de apps instaladas
+  Chrome / Slack / Figma       son perfiles, no cache
+
+Probar desde terminal:
+  ./clean.py --list
+  ./clean.py all --dry
+</string>
+	<key>uidata</key>
+	<dict>
+		<key>56702C7D-F184-4546-9C0E-FAF3DA1E922C</key>
+		<dict>
+			<key>xpos</key>
+			<integer>60</integer>
+			<key>ypos</key>
+			<integer>60</integer>
+		</dict>
+		<key>3570B849-695C-4EE2-8139-0D69161F8024</key>
+		<dict>
+			<key>xpos</key>
+			<integer>320</integer>
+			<key>ypos</key>
+			<integer>60</integer>
+		</dict>
+		<key>85893646-F2F6-4525-80A2-613466EEB923</key>
+		<dict>
+			<key>xpos</key>
+			<integer>560</integer>
+			<key>ypos</key>
+			<integer>60</integer>
+		</dict>
+	</dict>
+	<key>variablesdontexport</key>
+	<array/>
+	<key>version</key>
+	<string>1.0</string>
+	<key>webaddress</key>
+	<string></string>
+</dict>
+</plist>
